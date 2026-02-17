@@ -5,7 +5,8 @@ severity           = harsh
 program-extensions = .PL .pl .t
 verbose            = %f: %m at line %l, column %c.  (Policy: %p, Severity: %s)\n
 
-[-BuiltinFunctions::ProhibitSleepViaSelect]
+[InputOutput::ProhibitBacktickOperators]
+only_in_void_context = 1
 # https://github.com/Perl-Critic/Perl-Critic/issues/1053
 [-Modules::RequireEndWithOne]
 [-Modules::RequireExplicitPackage]
@@ -17,7 +18,11 @@ allow_name_regex = _(?:build|trigger)_\w+
 [-Subroutines::RequireArgUnpacking]
 [-Subroutines::RequireFinalReturn]
 # https://github.com/Perl-Critic/Perl-Critic/issues/1094
-[TestingAndDebugging::RequireTestLabels]
+[TestingAndDebugging::ProhibitNoWarnings]
+allow = once
+# https://github.com/Perl-Critic/Perl-Critic/issues/1094
+[-TestingAndDebugging::RequireTestLabels]
+[-ValuesAndExpressions::ProhibitCommaSeparatedStatements]
 [ValuesAndExpressions::ProhibitInterpolationOfLiterals]
 severity = 3
 allow_if_string_contains_single_quote = 1

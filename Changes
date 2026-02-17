@@ -1,6 +1,7 @@
 Release history for JSON-Pointer-Marpa
 
-1.0.4    2025-11-02
+1.0.4    2026-02-17
+         - Use improved Makefile.PL modulino setup
          - Apply perlcritic feedback
          - Remove rc files from MANIFEST
          - Change protocol of GitHub cloning url
