@@ -1,9 +1,14 @@
 # Prefer numeric version for backwards compatibility
-BEGIN { require 5.010_001 }; ## no critic ( RequireUseStrict, RequireUseWarnings )
+BEGIN { require 5.010000 }; ## no critic ( RequireUseStrict, RequireUseWarnings )
 use strict;
 use warnings;
 
+#<<<
 package JSON::Pointer::Marpa::Semantics;
+BEGIN {
+our $VERSION = 'v1.0.4';
+}
+#>>>
 
 use Carp ();
 
