@@ -1,6 +1,7 @@
 Release history for JSON-Pointer-Marpa
 
-v1.0.4    Development Release
+v1.0.4    2027-01-01
+          - Migrated to Codeberg
           - Use Test2::V1 in all test scripts
           - Introduce kwalitee test script
           - Remove pre-release logic from Makefile.PL

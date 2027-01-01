@@ -5,7 +5,7 @@ use ExtUtils::MM              ();
 use File::Spec::Functions     qw( catfile );
 use Module::Load::Conditional qw( can_load );
 
-my $git_base_url = 'https://github.com/XSven';
+my $git_base_url = 'https://codeberg.org/XSven';
 my $distname     = 'JSON-Pointer-Marpa';
 
 my @main_module_namespace = split /-/, $distname;
