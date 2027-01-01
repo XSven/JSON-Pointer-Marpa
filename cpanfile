@@ -32,6 +32,6 @@ on test => sub {
   requires 'JSON::PP'                       => '0';
   requires 'Test::API'                      => '0';
   requires 'Test2::Require::ReleaseTesting' => '0';
-  requires 'Test2::V1'                      => '0';
-  requires 'Test::Fatal'                    => ( $] < 5.012000 ? '== 0.017' : '0' )
+  requires 'Test2::Tools::Explain'          => '0';
+  requires 'Test2::V1'                      => '0'
 }
