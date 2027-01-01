@@ -1,6 +1,7 @@
 Release history for JSON-Pointer-Marpa
 
 v1.0.4    Development Release
+          - Introduce kwalitee test script
           - Remove pre-release logic from Makefile.PL
           - Use improved Makefile.PL modulino setup
           - Apply perlcritic feedback
