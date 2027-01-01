@@ -28,9 +28,10 @@ on runtime => sub {
 };
 
 on test => sub {
-  requires 'Config'      => '0';
-  requires 'JSON::PP'    => '0';
-  requires 'Test::API'   => '0';
-  requires 'Test::Fatal' => ( $] < 5.012000 ? '== 0.017' : '0' );
-  requires 'Test::More' => '1.001005'    # Subtests accept args
+  requires 'Config'                         => '0';
+  requires 'JSON::PP'                       => '0';
+  requires 'Test::API'                      => '0';
+  requires 'Test2::Require::ReleaseTesting' => '0';
+  requires 'Test2::V1'                      => '0';
+  requires 'Test::Fatal'                    => ( $] < 5.012000 ? '== 0.017' : '0' )
 }
