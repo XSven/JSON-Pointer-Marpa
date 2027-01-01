@@ -1,16 +1,12 @@
 use strict;
 use warnings;
 
-use ExtUtils::MM          ();
-use File::Spec::Functions qw( catfile );
+use ExtUtils::MM              ();
+use File::Spec::Functions     qw( catfile );
+use Module::Load::Conditional qw( can_load );
 
 my $git_base_url = 'https://github.com/XSven';
-
-my $distname = 'JSON-Pointer-Marpa';
-# Transitions: unstable => testing => stable
-my $release_status = 'testing';
-# PRE_RELEASE_NUMBER is set by CI/CD pipeline
-my $pre_release_extension = $release_status eq 'stable' ? undef : 'TRIAL' . ( $ENV{ PRE_RELEASE_NUMBER } // 1 );
+my $distname     = 'JSON-Pointer-Marpa';
 
 my @main_module_namespace = split /-/, $distname;
 my $main_module           = join '::', @main_module_namespace;
@@ -22,40 +18,40 @@ my $main_module_podfile   = catfile( 'lib', @main_module_namespace ) . '.pod';
 my $main_module_version = MM->parse_version( $main_module_file );
 
 my %att = (
-  NAME          => $main_module,
-  AUTHOR        => 'Sven Willenbuecher <sven.willenbuecher@gmx.de>',
-  VERSION       => $main_module_version,
-  ABSTRACT_FROM => $main_module_podfile,
-  # Another valid license string is "restricted"
-  # https://metacpan.org/pod/CPAN::Meta::Spec#license
+  NAME             => $main_module,
+  AUTHOR           => 'Sven Willenbuecher <sven.willenbuecher@gmx.de>',
+  VERSION          => $main_module_version,
+  ABSTRACT_FROM    => $main_module_podfile,
   LICENSE          => 'perl_5',
-  MIN_PERL_VERSION => '5.010001',
+  MIN_PERL_VERSION => '5.010000',
   DISTNAME         => $distname,
-  DISTVNAME        => join( '-', $distname, $main_module_version, $pre_release_extension // () )
-  ,    # Related to the below release_status metadata field
-  EXE_FILES  => [ glob( join( ' ', map { catfile( $_, '*' ) } qw( bin script ) ) ) ],
-  META_MERGE => {
-    'meta-spec'    => { version => 2 },
-    release_status => $release_status,
-    provides       => {
+  EXE_FILES        => [ glob( join( ' ', map { catfile( $_, '*' ) } qw( bin script ) ) ) ],
+  META_MERGE       => {
+    'meta-spec' => { version => 2 },
+    provides    => {
       $main_module => {
         file    => $main_module_file,
         version => $main_module_version
       },
       join( '::', $main_module, 'Semantics' ) => {
-        file => catfile( 'lib', @main_module_namespace, 'Semantics' ) . '.pm'
+        file    => catfile( 'lib', @main_module_namespace, 'Semantics' ) . '.pm',
+        version => $main_module_version
       }
     },
-    resources => {
-      repository => {
-        type => 'git',
-        url  => "$git_base_url/$distname.git",
-        web  => "$git_base_url/$distname"
-      },
-      bugtracker => {
-        web => "$git_base_url/$distname/issues"
+    $git_base_url ne ''
+    ? (
+      resources => {
+        repository => {
+          type => 'git',
+          url  => "$git_base_url/$distname.git",
+          web  => "$git_base_url/$distname"
+        },
+        bugtracker => {
+          web => "$git_base_url/$distname/issues"
+        }
       }
-    }
+      )
+    : ()
   },
   # Check ExtUtils::MakeMaker Changes
   NORECURS     => 1,
@@ -68,11 +64,14 @@ my %att = (
 
 if ( caller() ) {
   *WriteMakefile = sub {
-    my $att = { @_ };
-    @ARGV ? $att->{ $ARGV[ 0 ] } : $att
+    my %args = @_;
+    @ARGV ? [ @args{ @ARGV } ] : \%args
   }
 } else {
   require ExtUtils::MakeMaker::CPANfile;
-  ExtUtils::MakeMaker::CPANfile->import
+  ExtUtils::MakeMaker::CPANfile->import;
+
+  local @INC = ( @INC, '.' ) if $] >= 5.026;
+  can_load( modules => { MY => 0 } )
 }
 WriteMakefile( %att )
