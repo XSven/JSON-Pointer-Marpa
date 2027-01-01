@@ -28,6 +28,7 @@ on runtime => sub {
 };
 
 on test => sub {
+  requires 'Config'      => '0';
   requires 'JSON::PP'    => '0';
   requires 'Test::API'   => '0';
   requires 'Test::Fatal' => ( $] < 5.012000 ? '== 0.017' : '0' );

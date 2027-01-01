@@ -10,6 +10,7 @@ MY.pm
 README
 t/advanced.t
 t/basic.t
+t/load.t
 t/semantics_api.t
 xt/critic.t
 xt/kwalitee.t
